@@ -1,0 +1,3701 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap');
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  :root {
+    --g100: #f5f5f3;
+    --g200: #e8e8e5;
+    --g300: #d4d4d0;
+    --g400: #b0b0aa;
+    --g500: #8a8a84;
+    --g600: #666660;
+    --g700: #444440;
+    --g800: #2a2a28;
+    --g900: #1a1a18;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans Arabic', sans-serif;
+    --rsm: 8px;
+    --rmd: 12px;
+    --rlg: 18px;
+    --max-w: 1200px;
+    --sidebar-w: 260px;
+    --nav-h: 68px;
+  }
+
+  #root {
+    direction: rtl;
+    font-family: var(--sans);
+    background: #e8e8e5;
+    padding: 40px;
+    min-height: 100vh;
+    overflow-x: auto
+  }
+
+  .board-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 72px
+  }
+
+  .board-group-hdr {
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--g300)
+  }
+
+  .board-group-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--g800)
+  }
+
+  .board-group-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--g500);
+    margin-top: 4px
+  }
+
+  .board-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 52px
+  }
+
+  .board-item {
+    display: flex;
+    flex-direction: column;
+    gap: 14px
+  }
+
+  .board-item-id {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--g500);
+    letter-spacing: .1em;
+    text-transform: uppercase
+  }
+
+  .board-item-name {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--g700);
+    margin-top: 4px
+  }
+
+  .board-screens {
+    display: flex;
+    gap: 36px;
+    align-items: flex-start
+  }
+
+  /* web frame */
+  .wf {
+    width: 1100px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid var(--g300);
+    background: #fff;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, .10);
+    flex-shrink: 0
+  }
+
+  .chrome {
+    height: 40px;
+    background: var(--g100);
+    border-bottom: 1.5px solid var(--g200);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px
+  }
+
+  .cdots {
+    display: flex;
+    gap: 5px
+  }
+
+  .cdot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--g300)
+  }
+
+  .curl {
+    flex: 1;
+    height: 24px;
+    background: #fff;
+    border: 1px solid var(--g200);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500)
+  }
+
+  .cbp {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g400);
+    background: var(--g200);
+    padding: 2px 7px;
+    border-radius: 4px
+  }
+
+  .wc {
+    max-height: 720px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--g100)
+  }
+
+  /* phone */
+  .phone {
+    width: 340px;
+    min-height: 720px;
+    background: #fff;
+    border-radius: 36px;
+    border: 2.5px solid var(--g300);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 36px rgba(0, 0, 0, .10);
+    flex-shrink: 0
+  }
+
+  .sb {
+    height: 40px;
+    background: var(--g100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--g200);
+    flex-shrink: 0
+  }
+
+  .sbt {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--g700)
+  }
+
+  .sbi {
+    display: flex;
+    gap: 3px;
+    align-items: center
+  }
+
+  .sbd {
+    width: 12px;
+    height: 4px;
+    background: var(--g400);
+    border-radius: 2px
+  }
+
+  .sbd.sm {
+    width: 6px
+  }
+
+  .cnt {
+    flex: 1;
+    background: var(--g100);
+    overflow-y: auto
+  }
+
+  .bnav {
+    height: 58px;
+    background: #fff;
+    border-top: 1.5px solid var(--g200);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 12px;
+    flex-shrink: 0
+  }
+
+  .bni {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    flex: 1
+  }
+
+  .bnibar {
+    width: 18px;
+    height: 3px;
+    background: var(--g300);
+    border-radius: 2px
+  }
+
+  .bnibar.on {
+    background: var(--g700);
+    width: 24px
+  }
+
+  .bnilbl {
+    font-family: var(--mono);
+    font-size: 7px;
+    color: var(--g400)
+  }
+
+  .bnilbl.on {
+    color: var(--g700);
+    font-weight: 600
+  }
+
+  .tnav {
+    background: #fff;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--g200)
+  }
+
+  .tnav-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--g800)
+  }
+
+  .tnbtn {
+    width: 30px;
+    height: 30px;
+    background: var(--g100);
+    border-radius: 9px;
+    border: 1px solid var(--g200)
+  }
+
+  /* nav */
+  .wn {
+    height: var(--nav-h);
+    background: #fff;
+    border-bottom: 1.5px solid var(--g200);
+    display: flex;
+    align-items: center;
+    padding: 0 36px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    gap: 28px
+  }
+
+  .wn-logo {
+    width: 110px;
+    height: 28px;
+    background: var(--g200);
+    border-radius: 5px;
+    flex-shrink: 0
+  }
+
+  .wn-links {
+    display: flex;
+    gap: 20px;
+    flex: 1
+  }
+
+  .wn-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--g500);
+    white-space: nowrap
+  }
+
+  .wn-link.on {
+    color: var(--g800);
+    font-weight: 600;
+    border-bottom: 2px solid var(--g800);
+    padding-bottom: 2px
+  }
+
+  .wn-acts {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0
+  }
+
+  .wn-btn {
+    padding: 7px 16px;
+    border-radius: var(--rmd);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500
+  }
+
+  .wn-btn.ghost {
+    border: 1.5px solid var(--g300);
+    color: var(--g600)
+  }
+
+  .wn-btn.solid {
+    background: var(--g800);
+    color: #fff
+  }
+
+  .wn-av {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--g200);
+    border: 1.5px solid var(--g300)
+  }
+
+  .wn-bell {
+    width: 30px;
+    height: 30px;
+    background: var(--g100);
+    border-radius: 7px;
+    border: 1px solid var(--g200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px
+  }
+
+  /* container */
+  .wcon {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 28px
+  }
+
+  .wsec {
+    padding: 36px 0
+  }
+
+  .wsec-sm {
+    padding: 20px 0
+  }
+
+  .wsec-hdr {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 20px
+  }
+
+  .wsec-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--g800)
+  }
+
+  .wsec-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500);
+    margin-top: 3px
+  }
+
+  .wsec-link {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500);
+    text-decoration: underline
+  }
+
+  /* hero */
+  .who {
+    width: 100%;
+    height: 380px;
+    background: var(--g300);
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    overflow: hidden
+  }
+
+  .who-ov {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(30, 30, 28, .75) 0%, rgba(30, 30, 28, .15) 60%, transparent 100%)
+  }
+
+  .who-lbl {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-family: var(--mono);
+    font-size: 8px;
+    color: rgba(255, 255, 255, .5);
+    letter-spacing: .08em
+  }
+
+  .who-c {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 0 36px 36px
+  }
+
+  .who-t {
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 7px
+  }
+
+  .who-s {
+    font-size: 14px;
+    color: rgba(255, 255, 255, .75)
+  }
+
+  /* search */
+  .wsb {
+    background: #fff;
+    border-radius: var(--rlg);
+    border: 1.5px solid var(--g200);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .10)
+  }
+
+  .wsf {
+    flex: 1;
+    padding: 14px 18px;
+    border-left: 1.5px solid var(--g200)
+  }
+
+  .wsfl {
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--g400);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 5px
+  }
+
+  .wsfv {
+    height: 9px;
+    background: var(--g200);
+    border-radius: 4px
+  }
+
+  .wsb-btn {
+    padding: 14px 24px;
+    background: var(--g800);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0
+  }
+
+  /* chips */
+  .wchips {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap
+  }
+
+  .wchip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--g300);
+    background: #fff;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500);
+    white-space: nowrap
+  }
+
+  .wchip.on {
+    background: var(--g800);
+    border-color: var(--g800);
+    color: #fff
+  }
+
+  /* course card */
+  .wcc {
+    background: #fff;
+    border-radius: var(--rlg);
+    border: 1.5px solid var(--g200);
+    overflow: hidden
+  }
+
+  .wcc-img {
+    width: 100%;
+    height: 130px;
+    background: var(--g200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--g500);
+    position: relative
+  }
+
+  .wcc-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid var(--g200);
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--g600)
+  }
+
+  .wcc-badge.free {
+    background: var(--g700);
+    color: #fff;
+    border-color: var(--g700)
+  }
+
+  .wcc-body {
+    padding: 12px 14px 14px
+  }
+
+  .wcc-cat {
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--g400);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 5px
+  }
+
+  .wcc-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--g800);
+    margin-bottom: 7px;
+    line-height: 1.4
+  }
+
+  .wcc-inst {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 8px
+  }
+
+  .wcc-av {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--g200);
+    border: 1px solid var(--g300);
+    flex-shrink: 0
+  }
+
+  .wcc-iname {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g500)
+  }
+
+  .wcc-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px
+  }
+
+  .wcc-stat {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g500)
+  }
+
+  .wstars {
+    display: flex;
+    gap: 2px
+  }
+
+  .wstar {
+    width: 8px;
+    height: 8px;
+    background: var(--g300);
+    border-radius: 2px
+  }
+
+  .wstar.on {
+    background: var(--g700)
+  }
+
+  .wcc-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 9px;
+    border-top: 1px solid var(--g100)
+  }
+
+  .wcc-price {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--g800)
+  }
+
+  .wcc-old {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g400);
+    text-decoration: line-through
+  }
+
+  .wcc-cta {
+    padding: 6px 13px;
+    background: var(--g800);
+    color: #fff;
+    border-radius: var(--rsm);
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500
+  }
+
+  .wg3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px
+  }
+
+  .wg4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px
+  }
+
+  /* sidebar layout */
+  .wls {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    gap: 24px;
+    align-items: start
+  }
+
+  .wsidebar {
+    background: #fff;
+    border-radius: var(--rlg);
+    border: 1.5px solid var(--g200);
+    overflow: hidden
+  }
+
+  .wsidebar-hdr {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--g200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+  }
+
+  .wsidebar-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--g800)
+  }
+
+  .wsidebar-reset {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g500)
+  }
+
+  .wfs {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--g100)
+  }
+
+  .wft {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--g600);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 10px
+  }
+
+  .wfr {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 7px
+  }
+
+  .wfchk {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1.5px solid var(--g300);
+    flex-shrink: 0
+  }
+
+  .wfchk.on {
+    background: var(--g700);
+    border-color: var(--g700)
+  }
+
+  .wflbl {
+    font-size: 12px;
+    color: var(--g700);
+    flex: 1
+  }
+
+  .wfcnt {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g400)
+  }
+
+  .wrb {
+    height: 3px;
+    background: var(--g200);
+    border-radius: 2px;
+    margin: 7px 0;
+    position: relative
+  }
+
+  .wrf {
+    position: absolute;
+    inset-inline-start: 10%;
+    inset-inline-end: 30%;
+    height: 100%;
+    background: var(--g700);
+    border-radius: 2px
+  }
+
+  .wrvs {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g500)
+  }
+
+  .wsort-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px
+  }
+
+  .wrc {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--g500)
+  }
+
+  .wsort-opts {
+    display: flex;
+    gap: 7px
+  }
+
+  .wsort-opt {
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1.5px solid var(--g300);
+    background: var(--g100);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500)
+  }
+
+  .wsort-opt.on {
+    background: var(--g700);
+    border-color: var(--g700);
+    color: #fff
+  }
+
+  /* tabs */
+  .wtabs {
+    display: flex;
+    border-bottom: 2px solid var(--g200);
+    margin-bottom: 20px
+  }
+
+  .wtab {
+    padding: 10px 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--g400);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap
+  }
+
+  .wtab.on {
+    color: var(--g800);
+    font-weight: 600;
+    border-bottom-color: var(--g800)
+  }
+
+  /* detail */
+  .wdl {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+    align-items: start;
+    padding-top: 24px
+  }
+
+  .wds {
+    margin-bottom: 24px
+  }
+
+  .wds-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--g800);
+    margin-bottom: 12px
+  }
+
+  .wtl {
+    height: 8px;
+    background: var(--g200);
+    border-radius: 4px;
+    margin-bottom: 7px
+  }
+
+  .w100 {
+    width: 100%
+  }
+
+  .w85 {
+    width: 85%
+  }
+
+  .w70 {
+    width: 70%
+  }
+
+  .w50 {
+    width: 50%
+  }
+
+  /* booking widget */
+  .wbw {
+    background: #fff;
+    border-radius: var(--rlg);
+    border: 1.5px solid var(--g200);
+    overflow: hidden
+  }
+
+  .wbw-hdr {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--g200)
+  }
+
+  .wbw-price {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--g800)
+  }
+
+  .wbw-body {
+    padding: 16px 18px
+  }
+
+  .wbw-div {
+    border: none;
+    border-top: 1px solid var(--g100);
+    margin: 12px 0
+  }
+
+  .wbw-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px
+  }
+
+  .wbw-lbl {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500)
+  }
+
+  .wbw-val {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g700);
+    font-weight: 500
+  }
+
+  .wbw-tr {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1.5px solid var(--g200)
+  }
+
+  .wbw-tl {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--g800)
+  }
+
+  .wbw-tv {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--g800)
+  }
+
+  .wbw-cta {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--g800);
+    color: #fff;
+    text-align: center;
+    border-radius: var(--rmd);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600
+  }
+
+  /* promo */
+  .wpromo {
+    background: var(--g200);
+    border-radius: var(--rlg);
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1.5px solid var(--g300)
+  }
+
+  .wpromo-t {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--g800);
+    margin-bottom: 5px
+  }
+
+  .wpromo-s {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--g500)
+  }
+
+  .wpromo-btn {
+    margin-top: 14px;
+    display: inline-block;
+    padding: 9px 20px;
+    background: var(--g800);
+    color: #fff;
+    border-radius: var(--rmd);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600
+  }
+
+  /* stepper */
+  .wstep-bar {
+    display: flex;
+    align-items: center;
+    padding: 14px 36px;
+    background: #fff;
+    border-bottom: 1.5px solid var(--g200)
+  }
+
+  .wstep {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 1
+  }
+
+  .wstep:last-child {
+    flex: none
+  }
+
+  .wstepnum {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--g300);
+    background: var(--g100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--g500);
+    flex-shrink: 0
+  }
+
+  .wstepnum.on {
+    background: var(--g800);
+    border-color: var(--g800);
+    color: #fff
+  }
+
+  .wstepnum.done {
+    background: var(--g600);
+    border-color: var(--g600);
+    color: #fff
+  }
+
+  .wsteplbl {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500)
+  }
+
+  .wsteplbl.on {
+    color: var(--g800);
+    font-weight: 600
+  }
+
+  .wstepline {
+    flex: 1;
+    height: 2px;
+    background: var(--g200);
+    margin: 0 7px
+  }
+
+  .wstepline.done {
+    background: var(--g600)
+  }
+
+  /* checkout */
+  .wpl {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+    align-items: start
+  }
+
+  .wpc {
+    background: #fff;
+    border-radius: var(--rlg);
+    border: 1.5px solid var(--g200);
+    overflow: hidden;
+    margin-bottom: 14px
+  }
+
+  .wpc-hdr {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--g200);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--g800)
+  }
+
+  .wpc-body {
+    padding: 16px 18px
+  }
+
+  .wpm {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--rmd);
+    border: 1.5px solid var(--g200);
+    margin-bottom: 9px;
+    background: var(--g100)
+  }
+
+  .wpm.on {
+    border-color: var(--g700);
+    background: #fff
+  }
+
+  .wpr {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--g300);
+    flex-shrink: 0
+  }
+
+  .wpr.on {
+    border-color: var(--g700);
+    box-shadow: inset 0 0 0 4px var(--g700)
+  }
+
+  .wpi {
+    width: 44px;
+    height: 28px;
+    background: var(--g200);
+    border-radius: 4px;
+    border: 1px solid var(--g300);
+    flex-shrink: 0
+  }
+
+  .wpm-lbl {
+    flex: 1;
+    font-size: 12px;
+    color: var(--g700);
+    font-weight: 500
+  }
+
+  .wpm-sub {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g400);
+    margin-top: 2px
+  }
+
+  .wos {
+    background: #fff;
+    border-radius: var(--rlg);
+    border: 1.5px solid var(--g200);
+    overflow: hidden;
+    position: sticky;
+    top: 84px
+  }
+
+  .wos-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--g200)
+  }
+
+  .wos-img {
+    width: 100%;
+    height: 110px;
+    background: var(--g200)
+  }
+
+  .wos-body {
+    padding: 14px 18px
+  }
+
+  .wos-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px
+  }
+
+  .wos-lbl {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500)
+  }
+
+  .wos-val {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g700);
+    font-weight: 500
+  }
+
+  .wos-div {
+    border: none;
+    border-top: 1px solid var(--g200);
+    margin: 10px 0
+  }
+
+  .wos-tr {
+    display: flex;
+    justify-content: space-between
+  }
+
+  .wos-tl {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--g800)
+  }
+
+  .wos-tv {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--g800)
+  }
+
+  .wos-cta {
+    display: block;
+    width: calc(100% - 36px);
+    margin: 14px 18px;
+    padding: 12px;
+    background: var(--g800);
+    color: #fff;
+    text-align: center;
+    border-radius: var(--rmd);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600
+  }
+
+  /* footer */
+  .wftr {
+    background: var(--g800);
+    color: var(--g400);
+    padding: 36px 36px 20px
+  }
+
+  .wftr-grid {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--g700)
+  }
+
+  .wftr-logo {
+    width: 90px;
+    height: 24px;
+    background: var(--g600);
+    border-radius: 4px;
+    margin-bottom: 10px
+  }
+
+  .wftr-desc {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--g500)
+  }
+
+  .wftr-ct {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--g300);
+    margin-bottom: 12px
+  }
+
+  .wftr-lnk {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500);
+    display: block;
+    margin-bottom: 7px
+  }
+
+  .wftr-bot {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g600)
+  }
+
+  /* breadcrumb */
+  .wbc {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500);
+    padding: 12px 0
+  }
+
+  .wbcsep {
+    color: var(--g300)
+  }
+
+  .wbccur {
+    color: var(--g700);
+    font-weight: 500
+  }
+
+  /* form */
+  .wfld {
+    margin-bottom: 14px
+  }
+
+  .wfld-lbl {
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--g400);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 5px
+  }
+
+  .wfld-inp {
+    height: 40px;
+    background: #fff;
+    border: 1.5px solid var(--g300);
+    border-radius: var(--rsm);
+    width: 100%;
+    display: block
+  }
+
+  .wfld-inp.fc {
+    border-color: var(--g700)
+  }
+
+  .wfg2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+  }
+
+  .wsocbtn {
+    width: 100%;
+    padding: 11px;
+    border: 1.5px solid var(--g300);
+    border-radius: var(--rsm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g600);
+    margin-bottom: 7px;
+    background: #fff
+  }
+
+  .wdivrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0
+  }
+
+  .wdivln {
+    flex: 1;
+    height: 1px;
+    background: var(--g200)
+  }
+
+  .wdivlbl {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g400)
+  }
+
+  /* player */
+  .wpl-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    height: 680px
+  }
+
+  .wcurr-sb {
+    background: var(--g900);
+    overflow-y: auto;
+    border-right: 1px solid rgba(255, 255, 255, .06)
+  }
+
+  .wcurr-hdr {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, .07)
+  }
+
+  .wcurr-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff
+  }
+
+  .wcurr-item {
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-bottom: 1px solid rgba(255, 255, 255, .04)
+  }
+
+  .wcurr-item.active {
+    background: rgba(255, 255, 255, .07)
+  }
+
+  .wcurr-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--g600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--g500);
+    flex-shrink: 0
+  }
+
+  .wcurr-num.done {
+    background: var(--g600);
+    border-color: var(--g600);
+    color: #fff
+  }
+
+  .wcurr-num.active {
+    border-color: #fff;
+    color: #fff
+  }
+
+  .wcurr-ttl {
+    font-size: 10px;
+    color: var(--g500);
+    flex: 1;
+    line-height: 1.4
+  }
+
+  .wcurr-ttl.active {
+    color: #fff;
+    font-weight: 500
+  }
+
+  .wcurr-dur {
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--g600)
+  }
+
+  /* dash */
+  .wdash {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    height: 720px
+  }
+
+  .wdash-sb {
+    background: var(--g900);
+    display: flex;
+    flex-direction: column
+  }
+
+  .wdash-ni {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px
+  }
+
+  .wdash-ni.on {
+    background: rgba(255, 255, 255, .08);
+    border-right: 3px solid #fff
+  }
+
+  .wdash-icon {
+    width: 16px;
+    height: 16px;
+    background: var(--g600);
+    border-radius: 3px;
+    flex-shrink: 0;
+    opacity: .5
+  }
+
+  .wdash-icon.on {
+    opacity: 1;
+    background: #fff
+  }
+
+  .wdash-lbl {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500)
+  }
+
+  .wdash-lbl.on {
+    color: #fff;
+    font-weight: 600
+  }
+
+  .wdash-main {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden
+  }
+
+  .wdash-top {
+    height: 48px;
+    background: #fff;
+    border-bottom: 1.5px solid var(--g200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    flex-shrink: 0
+  }
+
+  .wdash-cnt {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: var(--g100)
+  }
+
+  .wsc {
+    background: #fff;
+    border-radius: var(--rmd);
+    border: 1.5px solid var(--g200);
+    padding: 16px 18px
+  }
+
+  .wsc-lbl {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g400);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 9px
+  }
+
+  .wsc-val {
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--g800);
+    margin-bottom: 5px
+  }
+
+  .wsc-trend {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g500)
+  }
+
+  .wadm-tbl {
+    width: 100%;
+    border-collapse: collapse
+  }
+
+  .wadm-th {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g400);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    padding: 9px 12px;
+    border-bottom: 1.5px solid var(--g200);
+    text-align: right
+  }
+
+  .wadm-td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--g100);
+    font-size: 12px;
+    color: var(--g700)
+  }
+
+  .wadm-td.mono {
+    font-family: var(--mono);
+    font-size: 10px
+  }
+
+  /* auth */
+  .wauth {
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    min-height: 720px
+  }
+
+  .wauth-side {
+    background: var(--g800);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 52px
+  }
+
+  .wauth-form {
+    background: #fff;
+    padding: 36px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center
+  }
+
+  /* progress */
+  .wpb {
+    height: 3px;
+    background: var(--g200);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden
+  }
+
+  .wpbf {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    border-radius: 2px;
+    background: var(--g700)
+  }
+
+  /* mobile */
+  .mcc {
+    margin: 0 14px 11px;
+    background: #fff;
+    border-radius: var(--rmd);
+    border: 1.5px solid var(--g200);
+    overflow: hidden
+  }
+
+  .mcc-img {
+    width: 100%;
+    height: 110px;
+    background: var(--g200);
+    position: relative
+  }
+
+  .mcc-body {
+    padding: 11px 13px 13px
+  }
+
+  .mcc-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--g800);
+    margin-bottom: 5px;
+    line-height: 1.4
+  }
+
+  .mcc-meta {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g500);
+    margin-bottom: 7px
+  }
+
+  .mcc-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+  }
+
+  .mcc-price {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--g800)
+  }
+
+  .mbtn {
+    display: block;
+    padding: 9px;
+    background: var(--g800);
+    border-radius: var(--rsm);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #fff;
+    text-align: center;
+    font-weight: 500
+  }
+
+  .msec-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 14px 9px
+  }
+
+  .msec-t {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--g800)
+  }
+
+  .msec-lnk {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--g500)
+  }
+
+  .msrch {
+    margin: 0 14px 13px;
+    background: #fff;
+    border: 1.5px solid var(--g200);
+    border-radius: var(--rmd);
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    gap: 9px
+  }
+
+  .msrch-c {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 2px solid var(--g400);
+    flex-shrink: 0
+  }
+
+  .msrch-l {
+    flex: 1;
+    height: 9px;
+    background: var(--g300);
+    border-radius: 4px
+  }
+
+  .mchips {
+    display: flex;
+    gap: 7px;
+    padding: 0 14px 13px;
+    overflow-x: hidden
+  }
+
+  .mchip {
+    padding: 5px 11px;
+    border-radius: 20px;
+    border: 1.5px solid var(--g300);
+    background: var(--g100);
+    font-size: 9px;
+    font-family: var(--mono);
+    color: var(--g500);
+    white-space: nowrap;
+    flex-shrink: 0
+  }
+
+  .mchip.on {
+    background: var(--g700);
+    border-color: var(--g700);
+    color: #fff
+  }
+
+  .mhc {
+    margin: 0 14px 9px;
+    background: #fff;
+    border-radius: var(--rmd);
+    border: 1.5px solid var(--g200);
+    display: flex;
+    overflow: hidden
+  }
+
+  .mhc-img {
+    width: 82px;
+    background: var(--g200);
+    flex-shrink: 0
+  }
+
+  .mhc-body {
+    flex: 1;
+    padding: 9px 11px
+  }
+
+  .mhc-t {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--g800);
+    margin-bottom: 3px;
+    line-height: 1.4
+  }
+
+  .mhc-m {
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--g500);
+    margin-bottom: 5px
+  }
+
+  .mhc-f {
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+  }
+
+  .mstatrow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin: 0 14px 11px
+  }
+
+  .mstatbox {
+    background: #fff;
+    border-radius: var(--rmd);
+    border: 1.5px solid var(--g200);
+    padding: 11px;
+    text-align: center
+  }
+
+  .mstatv {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--g800)
+  }
+
+  .mstatl {
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--g500);
+    margin-top: 2px
+  }
+
+  .mprog {
+    margin: 0 14px 9px;
+    background: #fff;
+    border-radius: var(--rmd);
+    border: 1.5px solid var(--g200);
+    padding: 12px;
+    display: flex;
+    gap: 11px
+  }
+
+  .mprog-img {
+    width: 64px;
+    height: 50px;
+    background: var(--g200);
+    border-radius: 7px;
+    flex-shrink: 0
+  }
+
+  .mprog-body {
+    flex: 1
+  }
+
+  .mprog-n {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--g800);
+    margin-bottom: 3px;
+    line-height: 1.3
+  }
+
+  .mprog-p {
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--g500);
+    margin-bottom: 5px
+  }
+
+  .mprog-bar {
+    height: 3px;
+    background: var(--g200);
+    border-radius: 2px;
+    overflow: hidden
+  }
+
+  .mprog-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--g700)
+  }
+
+  .mcurr-item {
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border-bottom: 1px solid var(--g100)
+  }
+
+  .mcurr-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--g100);
+    border: 1.5px solid var(--g200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0
+  }
+
+  .mcurr-icon.done {
+    background: var(--g700);
+    border-color: var(--g700)
+  }
+
+  .meb-bar {
+    background: var(--g800);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0
+  }
+
+  .meb-price {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff
+  }
+
+  .meb-btn {
+    padding: 9px 16px;
+    background: #fff;
+    color: var(--g800);
+    border-radius: var(--rsm);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600
+  }
+</style>
+
+<div id="root">
+  <!-- board -->
+  <div class="board-layout">
+
+    <!-- GROUP 1: USER SCREENS -->
+    <div>
+      <div class="board-group-hdr">
+        <div class="board-group-title">صفحات المستخدم</div>
+        <div class="board-group-sub">7 Screens · Desktop 1100px + Mobile 340px</div>
+      </div>
+      <div class="board-grid">
+
+        <!-- W01 HOME -->
+        <div class="board-item">
+          <div>
+            <div class="board-item-id">W01</div>
+            <div class="board-item-name">الصفحة الرئيسية</div>
+          </div>
+          <div class="board-screens">
+            <div class="wf">
+              <div class="chrome">
+                <div class="cdots">
+                  <div class="cdot"></div>
+                  <div class="cdot"></div>
+                  <div class="cdot"></div>
+                </div>
+                <div class="curl">🔒 academy.com/</div>
+                <div class="cbp">Desktop — 1100px</div>
+              </div>
+              <div class="wc">
+                <!-- nav -->
+                <div class="wn">
+                  <div class="wn-logo"></div>
+                  <div class="wn-links"><span class="wn-link on">الرئيسية</span><span class="wn-link">الكورسات</span>
+                    <span class="wn-link">تواصل معنا</span>
+                  </div>
+                  <div class="wn-acts"><span class="wn-btn ghost">تسجيل الدخول</span><span class="wn-btn solid">انضم
+                      مجاناً</span></div>
+                </div>
+                <!-- hero -->
+                <div class="who">
+                  <div class="who-ov"></div>
+                  <div class="who-lbl">HERO BANNER — يُدار من CMS</div>
+                  <div class="who-c">
+                    <div class="who-t">طوّر نفسك · طوّر مسيرتك</div>
+                    <div class="who-s">كورسات عربية متخصصة في الإنتاجية وتطوير الذات وريادة الأعمال</div>
+                    <div class="wsb" style="max-width:700px;margin-top:18px">
+                      <div class="wsf" style="border-left:1.5px solid var(--g200)">
+                        <div class="wsfl">اسم الكورس أو المدرب</div>
+                        <div class="wsfv" style="width:140px"></div>
+                      </div>
+                      <div class="wsf" style="border-left:1.5px solid var(--g200)">
+                        <div class="wsfl">الكاتيجوري</div>
+                        <div class="wsfv" style="width:90px"></div>
+                      </div>
+                      <div class="wsf">
+                        <div class="wsfl">المستوى</div>
+                        <div class="wsfv" style="width:70px"></div>
+                      </div>
+                      <div class="wsb-btn">ابحث عن كورس</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- stats bar -->
+                <div style="background:#fff;border-bottom:1.5px solid var(--g200);padding:12px 0">
+                  <div class="wcon">
+                    <div style="display:flex;gap:36px;justify-content:center">
+                      <div style="text-align:center">
+                        <div style="font-family:var(--mono);font-size:16px;font-weight:700;color:var(--g800)">12,000+
+                        </div>
+                        <div style="font-family:var(--mono);font-size:9px;color:var(--g500);margin-top:2px">طالب مسجّل
+                        </div>
+                      </div>
+                      <div style="text-align:center">
+                        <div style="font-family:var(--mono);font-size:16px;font-weight:700;color:var(--g800)">85+</div>
+                        <div style="font-family:var(--mono);font-size:9px;color:var(--g500);margin-top:2px">كورس متاح
+                        </div>
+                      </div>
+                      <div style="text-align:center">
+                        <div style="font-family:var(--mono);font-size:16px;font-weight:700;color:var(--g800)">30+</div>
+                        <div style="font-family:var(--mono);font-size:9px;color:var(--g500);margin-top:2px">مدرب متميز
+                        </div>
+                      </div>
+                      <div style="text-align:center">
+                        <div style="font-family:var(--mono);font-size:16px;font-weight:700;color:var(--g800)">4.8 ★
+                        </div>
+                        <div style="font-family:var(--mono);font-size:9px;color:var(--g500);margin-top:2px">متوسط
+                          التقييم</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- chips -->
+                <div style="background:#fff;border-bottom:1px solid var(--g200)">
+                  <div class="wcon">
+                    <div class="wsec-sm">
+                      <div class="wchips"><span class="wchip on">الكل</span><span class="wchip">إنتاجية</span><span
+                          class="wchip">تطوير الذات</span><span class="wchip">ريادة الأعمال</span><span
+                          class="wchip">مهارات التواصل</span><span class="wchip">القيادة</span></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- featured courses -->
+                <div class="wcon">
+                  <div class="wsec">
+                    <div class="wsec-hdr">
+                      <div>
+                        <div class="wsec-title">الكورسات المميزة</div>
+                        <div class="wsec-sub">الأكثر تسجيلاً هذا الشهر</div>
+                      </div><span class="wsec-link">عرض الكل</span>
+                    </div>
+                    <div class="wg3">
+                      <div class="wcc">
+                        <div class="wcc-img">[صورة الكورس]<div class="wcc-badge">-50%</div>
+                        </div>
+                        <div class="wcc-body">
+                          <div class="wcc-cat">إنتاجية</div>
+                          <div class="wcc-name">إتقان فن إدارة الوقت</div>
+                          <div class="wcc-inst">
+                            <div class="wcc-av"></div>
+                            <div class="wcc-iname">د. أحمد سامي</div>
+                          </div>
+                          <div class="wcc-stats">
+                            <div class="wstars">
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                            </div><span class="wcc-stat">5.0 (2,340)</span><span class="wcc-stat">· 8h</span>
+                          </div>
+                          <div class="wcc-foot">
+                            <div>
+                              <div class="wcc-price">299 ج</div>
+                              <div class="wcc-old">599 ج</div>
+                            </div>
+                            <div class="wcc-cta">سجّل الآن</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="wcc">
+                        <div class="wcc-img">[صورة الكورس]<div class="wcc-badge">جديد</div>
+                        </div>
+                        <div class="wcc-body">
+                          <div class="wcc-cat">تطوير الذات</div>
+                          <div class="wcc-name">عادات العقل الناجح</div>
+                          <div class="wcc-inst">
+                            <div class="wcc-av"></div>
+                            <div class="wcc-iname">م. سارة علي</div>
+                          </div>
+                          <div class="wcc-stats">
+                            <div class="wstars">
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar"></div>
+                            </div><span class="wcc-stat">4.0 (1,890)</span><span class="wcc-stat">· 6h</span>
+                          </div>
+                          <div class="wcc-foot">
+                            <div>
+                              <div class="wcc-price">199 ج</div>
+                            </div>
+                            <div class="wcc-cta">سجّل الآن</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="wcc">
+                        <div class="wcc-img">[صورة الكورس]<div class="wcc-badge free">مجاني</div>
+                        </div>
+                        <div class="wcc-body">
+                          <div class="wcc-cat">ريادة الأعمال</div>
+                          <div class="wcc-name">قيادة الفرق عن بُعد</div>
+                          <div class="wcc-inst">
+                            <div class="wcc-av"></div>
+                            <div class="wcc-iname">خالد منصور</div>
+                          </div>
+                          <div class="wcc-stats">
+                            <div class="wstars">
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar"></div>
+                            </div><span class="wcc-stat">4.0 (980)</span><span class="wcc-stat">· 3h</span>
+                          </div>
+                          <div class="wcc-foot">
+                            <div>
+                              <div class="wcc-price">مجاني</div>
+                            </div>
+                            <div class="wcc-cta">سجّل الآن</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- promo -->
+                <div style="background:#fff;padding:0 0 36px">
+                  <div class="wcon">
+                    <div class="wpromo">
+                      <div>
+                        <div class="wpromo-t">ابدأ رحلة الإنتاجية اليوم</div>
+                        <div class="wpromo-s">انضم لـ 12,000+ طالب يطوّرون أنفسهم كل يوم · أول كورس مجاناً</div>
+                        <div class="wpromo-btn">ابدأ مجاناً</div>
+                      </div>
+                      <div style="width:130px;height:75px;background:var(--g300);border-radius:var(--rmd)"></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- more courses -->
+                <div class="wcon">
+                  <div class="wsec">
+                    <div class="wsec-hdr">
+                      <div>
+                        <div class="wsec-title">كورسات جديدة</div>
+                        <div class="wsec-sub">أُضيفت مؤخراً</div>
+                      </div><span class="wsec-link">عرض الكل</span>
+                    </div>
+                    <div class="wg3">
+                      <div class="wcc">
+                        <div class="wcc-img">[صورة]</div>
+                        <div class="wcc-body">
+                          <div class="wcc-cat">مهارات</div>
+                          <div class="wcc-name">التفكير النقدي وحل المشكلات</div>
+                          <div class="wcc-inst">
+                            <div class="wcc-av"></div>
+                            <div class="wcc-iname">د. منى عبدالله</div>
+                          </div>
+                          <div class="wcc-stats">
+                            <div class="wstars">
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                            </div><span class="wcc-stat">5.0 (3,100)</span>
+                          </div>
+                          <div class="wcc-foot">
+                            <div>
+                              <div class="wcc-price">349 ج</div>
+                              <div class="wcc-old">499 ج</div>
+                            </div>
+                            <div class="wcc-cta">سجّل الآن</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="wcc">
+                        <div class="wcc-img">[صورة]</div>
+                        <div class="wcc-body">
+                          <div class="wcc-cat">ريادة الأعمال</div>
+                          <div class="wcc-name">ريادة الأعمال للمبتدئين</div>
+                          <div class="wcc-inst">
+                            <div class="wcc-av"></div>
+                            <div class="wcc-iname">يوسف إبراهيم</div>
+                          </div>
+                          <div class="wcc-stats">
+                            <div class="wstars">
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar"></div>
+                            </div><span class="wcc-stat">4.0 (1,450)</span>
+                          </div>
+                          <div class="wcc-foot">
+                            <div>
+                              <div class="wcc-price">249 ج</div>
+                            </div>
+                            <div class="wcc-cta">سجّل الآن</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="wcc">
+                        <div class="wcc-img">[صورة]</div>
+                        <div class="wcc-body">
+                          <div class="wcc-cat">تطوير الذات</div>
+                          <div class="wcc-name">مهارات التفاوض المتقدمة</div>
+                          <div class="wcc-inst">
+                            <div class="wcc-av"></div>
+                            <div class="wcc-iname">ليلى حسن</div>
+                          </div>
+                          <div class="wcc-stats">
+                            <div class="wstars">
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                              <div class="wstar on"></div>
+                            </div><span class="wcc-stat">5.0 (2,050)</span>
+                          </div>
+                          <div class="wcc-foot">
+                            <div>
+                              <div class="wcc-price">399 ج</div>
+                            </div>
+                            <div class="wcc-cta">سجّل الآن</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- footer -->
+                <div class="wftr">
+                  <div class="wftr-grid">
+                    <div>
+                      <div class="wftr-logo"></div>
+                      <div class="wftr-desc">منصة تعليمية عربية متخصصة في الإنتاجية وتطوير الذات.</div>
+                    </div>
+                    <div>
+                      <div class="wftr-ct">الكورسات</div>
+                      <div class="wftr-lnk">إنتاجية</div>
+                      <div class="wftr-lnk">تطوير الذات</div>
+                      <div class="wftr-lnk">ريادة الأعمال</div>
+                    </div>
+                    <div>
+                      <div class="wftr-ct">الشركة</div>
+                      <div class="wftr-lnk">عنا</div>
+                    </div>
+                    <div>
+                      <div class="wftr-ct">الدعم</div>
+                      <div class="wftr-lnk">المساعدة</div>
+                      <div class="wftr-lnk">تواصل معنا</div>
+                      <div class="wftr-lnk">الخصوصية</div>
+                    </div>
+                  </div>
+                  <div class="wftr-bot"><span>© 2025 أكاديمية الإنجاز</span><span>جميع الحقوق محفوظة</span></div>
+                </div>
+              </div>
+            </div>
+            <!-- M01 -->
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div
+                style="font-family:var(--mono);font-size:10px;color:var(--g500);display:flex;align-items:center;gap:6px">
+                <div style="width:7px;height:7px;border-radius:50%;background:var(--g400)"></div>MOBILE — 340px
+              </div>
+              <div class="phone">
+                <div class="sb">
+                  <div class="sbt">9:41</div>
+                  <div class="sbi">
+                    <div class="sbd sm"></div>
+                    <div class="sbd sm"></div>
+                    <div class="sbd"></div>
+                  </div>
+                </div>
+                <div class="cnt">
+                  <div style="position:relative;height:170px;background:var(--g300)">
+                    <div
+                      style="position:absolute;inset:0;background:linear-gradient(to top,rgba(30,30,28,.7),transparent)">
+                    </div>
+                    <div style="position:absolute;bottom:14px;right:14px;left:14px;z-index:2">
+                      <div style="font-size:17px;font-weight:600;color:#fff;margin-bottom:3px">طوّر نفسك</div>
+                      <div style="font-family:var(--mono);font-size:9px;color:rgba(255,255,255,.75)">85+ كورس عربي متخصص
+                      </div>
+                    </div>
+                  </div>
+                  <div style="padding:12px 14px 0">
+                    <div class="msrch">
+                      <div class="msrch-c"></div>
+                      <div class="msrch-l"></div>
+                    </div>
+                  </div>
+                  <div class="mchips">
+                    <div class="mchip on">الكل</div>
+                    <div class="mchip">إنتاجية</div>
+                    <div class="mchip">ريادة الأعمال</div>
+                  </div>
+                  <div class="msec-hdr">
+                    <div class="msec-t">الكورسات المميزة</div>
+                    <div class="msec-lnk">الكل</div>
+                  </div>
+                  <div class="mcc">
+                    <div class="mcc-img">
+                      <div
+                        style="position:absolute;top:7px;right:7px;background:rgba(255,255,255,.9);border-radius:20px;padding:2px 7px;font-family:var(--mono);font-size:7px;color:var(--g600)">
+                        -50%</div>
+                    </div>
+                    <div class="mcc-body">
+                      <div class="mcc-name">إتقان فن إدارة الوقت</div>
+                      <div class="mcc-meta">د. أحمد سامي · 8 ساعات · ★5</div>
+                      <div class="mcc-foot">
+                        <div class="mcc-price">299 ج</div>
+                        <div class="mbtn" style="width:auto;padding:5px 12px">سجّل</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mcc">
+                    <div class="mcc-img"></div>
+                    <div class="mcc-body">
+                      <div class="mcc-name">عادات العقل الناجح</div>
+                      <div class="mcc-meta">م. سارة علي · 6 ساعات · ★4</div>
+                      <div class="mcc-foot">
+                        <div class="mcc-price">199 ج</div>
+                        <div class="mbtn" style="width:auto;padding:5px 12px">سجّل</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mstatrow">
+                    <div class="mstatbox">
+                      <div class="mstatv">12k+</div>
+                      <div class="mstatl">طالب</div>
+                    </div>
+                    <div class="mstatbox">
+                      <div class="mstatv">85</div>
+                      <div class="mstatl">كورس</div>
+                    </div>
+                  </div>
+                  <div style="height:40px"></div>
+                </div>
+                <div class="bnav">
+                  <div class="bni">
+                    <div class="bnibar on"></div>
+                    <div class="bnilbl on">الرئيسية</div>
+                  </div>
+                  <div class="bni">
+                    <div class="bnibar"></div>
+                    <div class="bnilbl">الكورسات</div>
+                  </div>
+                  <div class="bni">
+                    <div class="bnibar"></div>
+                    <div class="bnilbl">تعلّمي</div>
+                  </div>
+                  <div class="bni">
+                    <div class="bnibar"></div>
+                    <div class="bnilbl">حسابي</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- W02 COURSES LISTING -->
+        <div class="board-item">
+          <div>
+            <div class="board-item-id">W02</div>
+            <div class="board-item-name">قائمة الكورسات</div>
+          </div>
+          <div class="board-screens">
+            <div class="wf">
+              <div class="chrome">
+                <div class="cdots">
+                  <div class="cdot"></div>
+                  <div class="cdot"></div>
+                  <div class="cdot"></div>
+                </div>
+                <div class="curl">🔒 academy.com/courses</div>
+                <div class="cbp">Desktop — 1100px</div>
+              </div>
+              <div class="wc">
+                <div class="wn">
+                  <div class="wn-logo"></div>
+                  <div class="wn-links"><span class="wn-link">الرئيسية</span><span class="wn-link on">الكورسات</span>
+
+                    <span class="wn-link">المدونة</span>
+                  </div>
+                  <div class="wn-acts">
+                    <div class="wn-bell">🔔</div>
+                    <div style="display:flex;align-items:center;gap:7px">
+                      <div class="wn-av"></div>
+                      <div style="font-size:12px;font-weight:500;color:var(--g700)">محمد أحمد</div>
+                    </div>
+                  </div>
+                </div>
+                <div style="background:#fff;border-bottom:1.5px solid var(--g200);padding:14px 36px">
+                  <div class="wsb" style="max-width:860px">
+                    <div class="wsf" style="border-left:1.5px solid var(--g200)">
+                      <div class="wsfl">الكورس أو المدرب</div>
+                      <div class="wsfv" style="width:110px"></div>
+                    </div>
+                    <div class="wsf" style="border-left:1.5px solid var(--g200)">
+                      <div class="wsfl">الكاتيجوري</div>
+                      <div class="wsfv" style="width:80px"></div>
+                    </div>
+                    <div class="wsf">
+                      <div class="wsfl">المستوى</div>
+                      <div class="wsfv" style="width:70px"></div>
+                    </div>
+                    <div class="wsb-btn">تحديث البحث</div>
+                  </div>
+                </div>
+                <div class="wcon">
+                  <div class="wsec-sm">
+                    <div class="wls">
+                      <div class="wsidebar">
+                        <div class="wsidebar-hdr"><span class="wsidebar-title">الفلاتر</span><span
+                            class="wsidebar-reset">مسح الكل</span></div>
+                        <div class="wfs">
+                          <div class="wft">الكاتيجوري</div>
+                          <div class="wfr">
+                            <div class="wfchk on"></div><span class="wflbl">إنتاجية</span><span class="wfcnt">24</span>
+                          </div>
+                          <div class="wfr">
+                            <div class="wfchk on"></div><span class="wflbl">تطوير الذات</span><span
+                              class="wfcnt">18</span>
+                          </div>
+                          <div class="wfr">
+                            <div class="wfchk"></div><span class="wflbl">ريادة الأعمال</span><span
+                              class="wfcnt">12</span>
+                          </div>
+                          <div class="wfr">
+                            <div class="wfchk"></div><span class="wflbl">مهارات</span><span class="wfcnt">9</span>
+                          </div>
+                        </div>
+                        <div class="wfs">
+                          <div class="wft">السعر</div>
+                          <div class="wfr">
+                            <div class="wfchk"></div><span class="wflbl">مجاني</span><span class="wfcnt">5</span>
+                          </div>
+                          <div class="wfr">
+                            <div class="wfchk on"></div><span class="wflbl">مدفوع</span><span class="wfcnt">80</span>
+                          </div>
+                        </div>
+                        <div class="wfs">
+                          <div class="wft">نطاق السعر</div>
+                          <div class="wrb">
+                            <div class="wrf"></div>
+                          </div>
+                          <div class="wrvs"><span>0 ج</span><span>999 ج</span></div>
+                        </div>
+                        <div class="wfs">
+                          <div class="wft">المستوى</div>
+                          <div class="wfr">
+                            <div class="wfchk"></div><span class="wflbl">مبتدئ</span><span class="wfcnt">35</span>
+                          </div>
+                          <div class="wfr">
+                            <div class="wfchk"></div><span class="wflbl">متوسط</span><span class="wfcnt">28</span>
+                          </div>
+                          <div class="wfr">
+                            <div class="wfchk"></div><span class="wflbl">متقدم</span><span class="wfcnt">22</span>
+                          </div>
+                        </div>
+                        <div class="wfs">
+                          <div class="wft">التقييم</div>
+                          <div class="wfr">
+                            <div class="wfchk on"></div><span class="wflbl">4.5 ★ فأكثر</span><span
+                              class="wfcnt">42</span>
+                          </div>
+                          <div class="wfr">
+                            <div class="wfchk"></div><span class="wflbl">4.0 ★ فأكثر</span><span class="wfcnt">61</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <div class="wsort-bar">
+                          <div class="wrc">85 كورس · فلتر: إنتاجية · تطوير الذات</div>
+                          <div class="wsort-opts"><span class="wsort-opt on">الأكثر شعبية</span><span
+                              class="wsort-opt">الأحدث</span><span class="wsort-opt">الأعلى تقييماً</span><span
+                              class="wsort-opt">السعر</span></div>
+                        </div>
+                        <div class="wg3">
+                          <div class="wcc">
+                            <div class="wcc-img">[صورة]<div class="wcc-badge">-50%</div>
+                            </div>
+                            <div class="wcc-body">
+                              <div class="wcc-cat">إنتاجية</div>
+                              <div class="wcc-name">إتقان فن إدارة الوقت</div>
+                              <div class="wcc-inst">
+                                <div class="wcc-av"></div>
+                                <div class="wcc-iname">د. أحمد سامي</div>
+                              </div>
+                              <div class="wcc-stats">
+                                <div class="wstars">
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                </div><span class="wcc-stat">5.0 (2,340) · 8h</span>
+                              </div>
+                              <div class="wcc-foot">
+                                <div>
+                                  <div class="wcc-price">299 ج</div>
+                                  <div class="wcc-old">599 ج</div>
+                                </div>
+                                <div class="wcc-cta">سجّل</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="wcc">
+                            <div class="wcc-img">[صورة]</div>
+                            <div class="wcc-body">
+                              <div class="wcc-cat">تطوير الذات</div>
+                              <div class="wcc-name">عادات العقل الناجح</div>
+                              <div class="wcc-inst">
+                                <div class="wcc-av"></div>
+                                <div class="wcc-iname">م. سارة علي</div>
+                              </div>
+                              <div class="wcc-stats">
+                                <div class="wstars">
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar"></div>
+                                </div><span class="wcc-stat">4.0 (1,890) · 6h</span>
+                              </div>
+                              <div class="wcc-foot">
+                                <div>
+                                  <div class="wcc-price">199 ج</div>
+                                </div>
+                                <div class="wcc-cta">سجّل</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="wcc">
+                            <div class="wcc-img">[صورة]<div class="wcc-badge free">مجاني</div>
+                            </div>
+                            <div class="wcc-body">
+                              <div class="wcc-cat">ريادة الأعمال</div>
+                              <div class="wcc-name">قيادة الفرق عن بُعد</div>
+                              <div class="wcc-inst">
+                                <div class="wcc-av"></div>
+                                <div class="wcc-iname">خالد منصور</div>
+                              </div>
+                              <div class="wcc-stats">
+                                <div class="wstars">
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar"></div>
+                                </div><span class="wcc-stat">4.0 (980) · 3h</span>
+                              </div>
+                              <div class="wcc-foot">
+                                <div>
+                                  <div class="wcc-price">مجاني</div>
+                                </div>
+                                <div class="wcc-cta">سجّل</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="wcc">
+                            <div class="wcc-img">[صورة]</div>
+                            <div class="wcc-body">
+                              <div class="wcc-cat">مهارات</div>
+                              <div class="wcc-name">التفكير النقدي وحل المشكلات</div>
+                              <div class="wcc-inst">
+                                <div class="wcc-av"></div>
+                                <div class="wcc-iname">د. منى عبدالله</div>
+                              </div>
+                              <div class="wcc-stats">
+                                <div class="wstars">
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                </div><span class="wcc-stat">5.0 (3,100) · 10h</span>
+                              </div>
+                              <div class="wcc-foot">
+                                <div>
+                                  <div class="wcc-price">349 ج</div>
+                                  <div class="wcc-old">499 ج</div>
+                                </div>
+                                <div class="wcc-cta">سجّل</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="wcc">
+                            <div class="wcc-img">[صورة]</div>
+                            <div class="wcc-body">
+                              <div class="wcc-cat">ريادة الأعمال</div>
+                              <div class="wcc-name">ريادة الأعمال للمبتدئين</div>
+                              <div class="wcc-inst">
+                                <div class="wcc-av"></div>
+                                <div class="wcc-iname">يوسف إبراهيم</div>
+                              </div>
+                              <div class="wcc-stats">
+                                <div class="wstars">
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar"></div>
+                                </div><span class="wcc-stat">4.0 (1,450) · 7h</span>
+                              </div>
+                              <div class="wcc-foot">
+                                <div>
+                                  <div class="wcc-price">249 ج</div>
+                                </div>
+                                <div class="wcc-cta">سجّل</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="wcc">
+                            <div class="wcc-img">[صورة]</div>
+                            <div class="wcc-body">
+                              <div class="wcc-cat">تطوير الذات</div>
+                              <div class="wcc-name">مهارات التفاوض المتقدمة</div>
+                              <div class="wcc-inst">
+                                <div class="wcc-av"></div>
+                                <div class="wcc-iname">ليلى حسن</div>
+                              </div>
+                              <div class="wcc-stats">
+                                <div class="wstars">
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                  <div class="wstar on"></div>
+                                </div><span class="wcc-stat">5.0 (2,050) · 12h</span>
+                              </div>
+                              <div class="wcc-foot">
+                                <div>
+                                  <div class="wcc-price">399 ج</div>
+                                </div>
+                                <div class="wcc-cta">سجّل</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div style="display:flex;justify-content:center;gap:7px;margin-top:28px;padding-bottom:36px">
+                          <div
+                            style="width:32px;height:32px;border-radius:7px;border:1.5px solid var(--g700);background:var(--g700);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:#fff">
+                            1</div>
+                          <div
+                            style="width:32px;height:32px;border-radius:7px;border:1.5px solid var(--g300);background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--g600)">
+                            2</div>
+                          <div
+                            style="width:32px;height:32px;border-radius:7px;border:1.5px solid var(--g300);background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--g600)">
+                            3</div>
+                          <div
+                            style="width:32px;height:32px;border-radius:7px;border:1.5px solid var(--g300);background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--g600)">
+                            …</div>
+                          <div
+                            style="width:32px;height:32px;border-radius:7px;border:1.5px solid var(--g300);background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--g600)">
+                            8</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- M02 -->
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div
+                style="font-family:var(--mono);font-size:10px;color:var(--g500);display:flex;align-items:center;gap:6px">
+                <div style="width:7px;height:7px;border-radius:50%;background:var(--g400)"></div>MOBILE — 340px
+              </div>
+              <div class="phone">
+                <div class="sb">
+                  <div class="sbt">9:41</div>
+                  <div class="sbi">
+                    <div class="sbd sm"></div>
+                    <div class="sbd sm"></div>
+                    <div class="sbd"></div>
+                  </div>
+                </div>
+                <div class="tnav">
+                  <div class="tnbtn"></div>
+                  <div class="tnav-title">الكورسات</div>
+                  <div class="tnbtn"></div>
+                </div>
+                <div class="cnt">
+                  <div style="padding:12px 14px 0">
+                    <div class="msrch">
+                      <div class="msrch-c"></div>
+                      <div class="msrch-l"></div>
+                    </div>
+                  </div>
+                  <div class="mchips">
+                    <div class="mchip">الكل</div>
+                    <div class="mchip on">إنتاجية</div>
+                    <div class="mchip">تطوير الذات</div>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:3px 14px 11px">
+                    <div style="font-family:var(--mono);font-size:9px;color:var(--g500)">24 كورس · إنتاجية</div>
+                    <div
+                      style="font-family:var(--mono);font-size:9px;color:var(--g600);background:var(--g100);border:1px solid var(--g200);border-radius:20px;padding:3px 9px">
+                      ↕ ترتيب</div>
+                  </div>
+                  <div class="mhc">
+                    <div class="mhc-img"></div>
+                    <div class="mhc-body">
+                      <div class="mhc-t">إتقان فن إدارة الوقت</div>
+                      <div class="mhc-m">د. أحمد سامي · 8h · ★5</div>
+                      <div class="mhc-f">
+                        <div style="font-family:var(--mono);font-size:12px;font-weight:600;color:var(--g800)">299 ج
+                        </div>
+                        <div class="mbtn" style="width:auto;padding:4px 10px;font-size:9px">سجّل</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mhc">
+                    <div class="mhc-img"></div>
+                    <div class="mhc-body">
+                      <div class="mhc-t">عادات العقل الناجح</div>
+                      <div class="mhc-m">م. سارة علي · 6h · ★4</div>
+                      <div class="mhc-f">
+                        <div style="font-family:var(--mono);font-size:12px;font-weight:600;color:var(--g800)">199 ج
+                        </div>
+                        <div class="mbtn" style="width:auto;padding:4px 10px;font-size:9px">سجّل</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mhc">
+                    <div class="mhc-img"></div>
+                    <div class="mhc-body">
+                      <div class="mhc-t">قيادة الفرق عن بُعد</div>
+                      <div class="mhc-m">خالد منصور · 3h · ★4</div>
+                      <div class="mhc-f">
+                        <div style="font-family:var(--mono);font-size:12px;font-weight:600;color:var(--g800)">مجاني
+                        </div>
+                        <div class="mbtn" style="width:auto;padding:4px 10px;font-size:9px">سجّل</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mhc">
+                    <div class="mhc-img"></div>
+                    <div class="mhc-body">
+                      <div class="mhc-t">التفكير النقدي وحل المشكلات</div>
+                      <div class="mhc-m">د. منى عبدالله · 10h · ★5</div>
+                      <div class="mhc-f">
+                        <div style="font-family:var(--mono);font-size:12px;font-weight:600;color:var(--g800)">349 ج
+                        </div>
+                        <div class="mbtn" style="width:auto;padding:4px 10px;font-size:9px">سجّل</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="height:40px"></div>
+                </div>
+                <div class="bnav">
+                  <div class="bni">
+                    <div class="bnibar"></div>
+                    <div class="bnilbl">الرئيسية</div>
+                  </div>
+                  <div class="bni">
+                    <div class="bnibar on"></div>
+                    <div class="bnilbl on">الكورسات</div>
+                  </div>
+                  <div class="bni">
+                    <div class="bnibar"></div>
+                    <div class="bnilbl">تعلّمي</div>
+                  </div>
+                  <div class="bni">
+                    <div class="bnibar"></div>
+                    <div class="bnilbl">حسابي</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- W03 COURSE DETAIL -->
+        <div class="board-item">
+          <div>
+            <div class="board-item-id">W03</div>
+            <div class="board-item-name">تفاصيل الكورس</div>
+          </div>
+          <div class="board-screens">
+            <div class="wf">
+              <div class="chrome">
+                <div class="cdots">
+                  <div class="cdot"></div>
+                  <div class="cdot"></div>
+                  <div class="cdot"></div>
+                </div>
+                <div class="curl">🔒 academy.com/courses/time-management</div>
+                <div class="cbp">Desktop — 1100px</div>
+              </div>
+              <div class="wc">
+                <div class="wn">
+                  <div class="wn-logo"></div>
+                  <div class="wn-links"><span class="wn-link">الرئيسية</span><span class="wn-link on">الكورسات</span>
+
+                  </div>
+                  <div class="wn-acts">
+                    <div class="wn-bell">🔔</div>
+                    <div style="display:flex;align-items:center;gap:7px">
+                      <div class="wn-av"></div>
+                      <div style="font-size:12px;font-weight:500;color:var(--g700)">محمد أحمد</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="wcon">
+                  <div class="wbc"><span>الرئيسية</span><span class="wbcsep">/</span><span>الكورسات</span><span
+                      class="wbcsep">/</span><span>إنتاجية</span><span class="wbcsep">/</span><span class="wbccur">إتقان
+                      فن إدارة الوقت</span></div>
+                  <!-- course hero -->
+                  <div
+                    style="background:var(--g800);border-radius:var(--rlg);padding:24px 28px;margin-bottom:24px;display:grid;grid-template-columns:1fr 260px;gap:20px">
+                    <div>
+                      <div
+                        style="font-family:var(--mono);font-size:9px;color:var(--g400);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px">
+                        إنتاجية · مبتدئ → متقدم</div>
+                      <div style="font-size:20px;font-weight:600;color:#fff;margin-bottom:9px;line-height:1.4">إتقان فن
+                        إدارة الوقت وتحقيق الأهداف</div>
+                      <div style="font-size:12px;color:var(--g400);margin-bottom:12px;line-height:1.6">تعلم كيف تتحكم في
+                        وقتك، تحدد أولوياتك، وتحقق أهدافك بكفاءة أعلى.</div>
+                      <div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">
+                        <div class="wstars">
+                          <div class="wstar on"></div>
+                          <div class="wstar on"></div>
+                          <div class="wstar on"></div>
+                          <div class="wstar on"></div>
+                          <div class="wstar on"></div>
+                        </div><span style="font-family:var(--mono);font-size:10px;color:var(--g400)">5.0 (2,340 تقييم) ·
+                          4,200 متعلم</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:7px">
+                        <div style="width:22px;height:22px;border-radius:50%;background:var(--g600)"></div><span
+                          style="font-family:var(--mono);font-size:10px;color:var(--g400)">د. أحمد سامي · مدرب معتمد في
+                          الإنتاجية</span>
+                      </div>
+                    </div>
+                    <div
+                      style="background:var(--g700);border-radius:var(--rlg);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">
+                      <div
+                        style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px">
+                        ▶</div>
+                    </div>
+                  </div>
+                  <div class="wdl" style="padding-bottom:52px">
+                    <div>
+                      <div class="wtabs">
+                        <div class="wtab on">نظرة عامة</div>
+                        <div class="wtab">المنهج الدراسي</div>
+                        <div class="wtab">المدرب</div>
+                        <div class="wtab">التقييمات</div>
+                      </div>
+                      <div class="wds">
+                        <div class="wds-title">ماذا ستتعلم؟</div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+                          <div style="display:flex;align-items:center;gap:7px">
+                            <div style="width:7px;height:7px;border-radius:50%;background:var(--g700);flex-shrink:0">
+                            </div><span style="font-size:12px;color:var(--g700)">إتقان تقنية Pomodoro وGTD</span>
+                          </div>
+                          <div style="display:flex;align-items:center;gap:7px">
+                            <div style="width:7px;height:7px;border-radius:50%;background:var(--g700);flex-shrink:0">
+                            </div><span style="font-size:12px;color:var(--g700)">مصفوفة Eisenhower</span>
+                          </div>
+                          <div style="display:flex;align-items:center;gap:7px">
+                            <div style="width:7px;height:7px;border-radius:50%;background:var(--g700);flex-shrink:0">
+                            </div><span style="font-size:12px;color:var(--g700)">بناء عادات إنتاجية مدى الحياة</span>
+                          </div>
+                          <div style="display:flex;align-items:center;gap:7px">
+                            <div style="width:7px;height:7px;border-radius:50%;background:var(--g700);flex-shrink:0">
+                            </div><span style="font-size:12px;color:var(--g700)">التغلب على التسويف</span>
+                          </div>
+                          <div style="display:flex;align-items:center;gap:7px">
+                            <div style="width:7px;height:7px;border-radius:50%;background:var(--g700);flex-shrink:0">
+                            </div><span style="font-size:12px;color:var(--g700)">التخطيط الأسبوعي الفعال</span>
+                          </div>
+                          <div style="display:flex;align-items:center;gap:7px">
+                            <div style="width:7px;height:7px;border-radius:50%;background:var(--g700);flex-shrink:0">
+                            </div><span style="font-size:12px;color:var(--g700)">إدارة الطاقة وليس فقط الوقت</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="wds">
+                        <div class="wds-title">المنهج الدراسي</div>
+                        <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span
+                            style="font-family:var(--mono);font-size:10px;color:var(--g500)">8 وحدات · 42 درس · 8
+                            ساعات</span><span
+                            style="font-family:var(--mono);font-size:10px;color:var(--g500);text-decoration:underline">فتح
+                            الكل</span></div>
+                        <div
+                          style="background:#fff;border:1.5px solid var(--g200);border-radius:var(--rsm);margin-bottom:7px;overflow:hidden">
+                          <div style="padding:11px 14px;display:flex;justify-content:space-between;align-items:center">
+                            <div style="display:flex;align-items:center;gap:9px">
+                              <div
+                                style="width:18px;height:18px;border-radius:4px;border:1.5px solid var(--g300);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;color:var(--g600)">
+                                ▲</div><span style="font-size:12px;font-weight:600;color:var(--g800)">الوحدة 1: مقدمة عن
+                                إدارة الوقت</span>
+                            </div><span style="font-family:var(--mono);font-size:9px;color:var(--g500)">4 دروس · 38
+                              دقيقة</span>
+                          </div>
+                          <div
+                            style="padding:9px 14px 9px 32px;border-top:1px solid var(--g100);display:flex;align-items:center;justify-content:space-between">
+                            <div style="display:flex;align-items:center;gap:9px">
+                              <div
+                                style="width:18px;height:18px;border-radius:50%;background:var(--g700);display:flex;align-items:center;justify-content:center;font-size:7px;color:#fff">
+                                ▶</div><span style="font-size:11px;color:var(--g700)">مقدمة للوحدة</span>
+                              <div
+                                style="background:var(--g200);border-radius:10px;padding:2px 7px;font-family:var(--mono);font-size:7px;color:var(--g500)">
+                                مجاني</div>
+                            </div><span style="font-family:var(--mono);font-size:9px;color:var(--g500)">5:20</span>
+                          </div>
+                          <div
+                            style="padding:9px 14px 9px 32px;border-top:1px solid var(--g100);display:flex;align-items:center;justify-content:space-between">
+                            <div style="display:flex;align-items:center;gap:9px">
+                              <div
+                                style="width:18px;height:18px;border-radius:50%;border:1.5px solid var(--g300);background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:7px;color:var(--g500)">
+                                ▶</div><span style="font-size:11px;color:var(--g700)">مفهوم الوقت والإنتاجية</span>
+                            </div><span style="font-family:var(--mono);font-size:9px;color:var(--g500)">8:15</span>
+                          </div>
+                        </div>
+                        <div
+                          style="background:var(--g100);border:1.5px solid var(--g200);border-radius:var(--rsm);margin-bottom:7px">
+                          <div style="padding:11px 14px;display:flex;justify-content:space-between;align-items:center">
+                            <div style="display:flex;align-items:center;gap:9px">
+                              <div
+                                style="width:18px;height:18px;border-radius:4px;border:1.5px solid var(--g300);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;color:var(--g600)">
+                                ▼</div><span style="font-size:12px;font-weight:600;color:var(--g800)">الوحدة 2: تقنية
+                                Pomodoro</span>
+                            </div><span style="font-family:var(--mono);font-size:9px;color:var(--g500)">6 دروس · 52
+                              دقيقة</span>
+                          </div>
+                        </div>
+                        <div
+                          style="background:var(--g100);border:1.5px solid var(--g200);border-radius:var(--rsm);margin-bottom:7px">
+                          <div style="padding:11px 14px;display:flex;justify-content:space-between;align-items:center">
+                            <div style="display:flex;align-items:center;gap:9px">
+                              <div
+                                style="width:18px;height:18px;border-radius:4px;border:1.5px solid var(--g300);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;color:var(--g600)">
+                                ▼</div><span style="font-size:12px;font-weight:600;color:var(--g800)">الوحدة 3: مصفوفة
+                                Eisenhower</span>
+                            </div><span style="font-family:var(--mono);font-size:9px;color:var(--g500)">5 دروس · 44
+                              دقيقة</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- booking widget -->
+                    <div class="wbw">
+                      <div class="wbw-hdr">
+                        <div style="display:flex;align-items:baseline;gap:5px">
+                          <div class="wbw-price">299 ج</div>
+                          <div
+                            style="font-family:var(--mono);font-size:10px;color:var(--g400);text-decoration:line-through">
+                            599 ج</div>
+                        </div>
+                        <div style="font-family:var(--mono);font-size:10px;color:var(--g500);margin-top:3px">🔥 خصم 50%
+                          — ينتهي في يومين</div>
+                      </div>
+                      <div class="wbw-body">
+                        <div class="wbw-cta">سجّل في الكورس الآن</div>
+                        <div
+                          style="text-align:center;font-family:var(--mono);font-size:9px;color:var(--g400);margin-top:7px">
+                          ضمان استرداد 30 يوم · بدون شروط</div>
+                        <hr class="wbw-div" />
+                        <div class="wbw-row"><span class="wbw-lbl">مدة الكورس</span><span class="wbw-val">8 ساعات</span>
+                        </div>
+                        <div class="wbw-row"><span class="wbw-lbl">المستوى</span><span class="wbw-val">مبتدئ →
+                            متقدم</span></div>
+                        <div class="wbw-row"><span class="wbw-lbl">شهادة</span><span class="wbw-val">نعم عند
+                            الإكمال</span></div>
+                        <div class="wbw-row"><span class="wbw-lbl">وصول</span><span class="wbw-val">مدى الحياة</span>
+                        </div>
+                        <div class="wbw-row"><span class="wbw-lbl">الدروس</span><span class="wbw-val">42 درس</span>
+                        </div>
+                        <hr class="wbw-div" />
+                        <div style="text-align:center">
+                          <div
+                            style="display:inline-block;background:var(--g100);border:1.5px solid var(--g200);border-radius:var(--rsm);padding:7px 14px;font-family:var(--mono);font-size:9px;color:var(--g500)">
+                            💾 أضف للمفضلة</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- M03 -->
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div
+                style="font-family:var(--mono);font-size:10px;color:var(--g500);display:flex;align-items:center;gap:6px">
+                <div style="width:7px;height:7px;border-radius:50%;background:var(--g400)"></div>MOBILE — 340px
+              </div>
+              <div class="phone">
+                <div class="sb">
+                  <div class="sbt">9:41</div>
+                  <div class="sbi">
+                    <div class="sbd sm"></div>
+                    <div class="sbd sm"></div>
+                    <div class="sbd"></div>
+                  </div>
+                </div>
+                <div class="tnav">
+                  <div class="tnbtn"></div>
+                  <div class="tnav-title">تفاصيل الكورس</div>
+                  <div class="tnbtn"></div>
+                </div>
+                <div class="cnt">
+                  <div
+                    style="width:100%;height:180px;background:var(--g300);display:flex;align-items:center;justify-content:center">
+                    <div
+                      style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px">
+                      ▶</div>
+                  </div>
+                  <div style="padding:14px">
+                    <div
+                      style="font-family:var(--mono);font-size:8px;color:var(--g400);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px">
+                      إنتاجية · مبتدئ</div>
+                    <div style="font-size:15px;font-weight:600;color:var(--g800);margin-bottom:7px;line-height:1.4">
+                      إتقان فن إدارة الوقت وتحقيق الأهداف</div>
+                    <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px">
+                      <div class="wstars">
+                        <div class="wstar on"></div>
+                        <div class="wstar on"></div>
+                        <div class="wstar on"></div>
+                        <div class="wstar on"></div>
+                        <div class="wstar on"></div>
+                      </div><span style="font-family:var(--mono);font-size:9px;color:var(--g500)">5.0 (2,340)</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:7px;margin-bottom:14px">
+                      <div
+                        style="width:22px;height:22px;border-radius:50%;background:var(--g200);border:1px solid var(--g300)">
+                      </div><span style="font-family:var(--mono);font-size:9px;color:var(--g500)">د. أحمد سامي</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px">
+                      <div
+                        style="background:var(--g100);border:1.5px solid var(--g200);border-radius:7px;padding:9px;text-align:center">
+                        <div style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--g800)">42</div>
+                        <div style="font-family:var(--mono);font-size:8px;color:var(--g500);margin-top:2px">درس</div>
+                      </div>
+                      <div
+                        style="background:var(--g100);border:1.5px solid var(--g200);border-radius:7px;padding:9px;text-align:center">
+                        <div style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--g800)">8</div>
+                        <div style="font-family:var(--mono);font-size:8px;color:var(--g500);margin-top:2px">ساعات</div>
+                      </div>
+                      <div
+                        style="background:var(--g100);border:1.5px solid var(--g200);border-radius:7px;padding:9px;text-align:center">
+                        <div style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--g800)">∞</div>
+                        <div style="font-family:var(--mono);font-size:8px;color:var(--g500);margin-top:2px">وصول</div>
+                      </div>
+                    </div>
+                    <div
+                      style="font-family:var(--mono);font-size:9px;font-weight:600;color:var(--g600);text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px">
+                      المنهج</div>
+                    <div class="mcurr-item">
+                      <div class="mcurr-icon done"><span
+                          style="font-family:var(--mono);font-size:8px;color:#fff">✓</span></div>
+                      <div>
+                        <div style="font-size:11px;font-weight:500;color:var(--g800)">مقدمة للوحدة</div>
+                        <div style="font-family:var(--mono);font-size:8px;color:var(--g500);margin-top:2px">مجاني · 5:20
+                        </div>
+                      </div>
+                    </div>
+                    <div class="mcurr-item">
+                      <div class="mcurr-icon"><span
+                          style="font-family:var(--mono);font-size:8px;color:var(--g500)">▶</span></div>
+                      <div>
+                        <div style="font-size:11px;font-weight:500;color:var(--g800)">مفهوم الوقت والإنتاجية</div>
+                      </div>
+                    </div>
+                    <div class="mcurr-item">
+                      <div class="mcurr-icon"><span
+                          style="font-family:var(--mono);font-size:8px;color:var(--g500)">▶</span></div>
+                      <div>
+                        <div style="font-size:11px;font-weight:500;color:var(--g800)">تقنية Pomodoro</div>
+                      </div>
+                    </div>
+                    <div class="mcurr-item">
+                      <div class="mcurr-icon"><span
+                          style="font-family:var(--mono);font-size:8px;color:var(--g500)">▶</span></div>
+                      <div>
+                        <div style="font-size:11px;font-weight:500;color:var(--g800)">مصفوفة Eisenhower</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="height:48px"></div>
+                </div>
+                <div class="meb-bar">
+                  <div>
+                    <div class="meb-price">299 ج</div>
+                    <div style="font-family:var(--mono);font-size:8px;color:var(--g400);text-decoration:line-through">
+                      599 ج</div>
+                  </div>
+                  <div class="meb-btn">سجّل الآن</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- W04 PLAYER -->
+        <div class="board-item">
+          <div>
+            <div class="board-item-id">W04</div>
+            <div class="board-item-name">مشغل الكورس</div>
+          </div>
+          <div class="board-screens">
+            <div class="wf">
+              <div class="chrome">
+                <div class="cdots">
+                  <div class="cdot"></div>
+                  <div class="cdot"></div>
+                  <div class="cdot"></div>
+                </div>
+                <div class="curl">🔒 academy.com/learn/time-management/3</div>
+                <div class="cbp">Desktop — 1100px</div>
+              </div>
+              <div class="wc" style="background:var(--g900)">
+                <!-- player topbar -->
+                <div
+                  style="height:48px;background:var(--g900);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;padding:0 18px;gap:14px;flex-shrink:0">
+                  <div style="width:72px;height:20px;background:var(--g700);border-radius:4px"></div>
+                  <div style="font-family:var(--mono);font-size:10px;color:var(--g500);flex:1">إتقان فن إدارة الوقت
+                    وتحقيق الأهداف</div>
+                  <div style="font-family:var(--mono);font-size:9px;color:var(--g500)">3 / 10 دروس</div>
+                  <div style="width:100px;height:3px;background:var(--g700);border-radius:2px;position:relative">
+                    <div
+                      style="position:absolute;inset:0;right:auto;width:30%;background:var(--g400);border-radius:2px">
+                    </div>
+                  </div>
+                  <div style="width:26px;height:26px;border-radius:50%;background:var(--g600)"></div>
+                </div>
+                <div class="wpl-layout">
+                  <div style="display:flex;flex-direction:column;height:100%">
+                    <div
+                      style="aspect-ratio:16/9;background:var(--g800);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0">
+                      <div
+                        style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;color:var(--g600)">
+                        [منطقة الفيديو]</div>
+                      <div
+                        style="width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;position:relative;z-index:2">
+                        ▶</div>
+                      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.1)">
+                        <div style="height:100%;width:38%;background:#fff;border-radius:2px"></div>
+                      </div>
+                    </div>
+                    <div
+                      style="background:var(--g900);padding:11px 18px;border-top:1px solid rgba(255,255,255,.06);flex-shrink:0">
+                      <div style="font-family:var(--mono);font-size:9px;color:var(--g500);margin-bottom:3px">الوحدة 1 ·
+                        الدرس 3</div>
+                      <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:7px">لماذا نفشل في إدارة
+                        الوقت؟</div>
+                      <div style="display:flex;gap:7px">
+                        <div
+                          style="font-family:var(--mono);font-size:9px;color:var(--g500);padding:4px 9px;border:1px solid var(--g700);border-radius:5px;background:var(--g800)">
+                          ◀ السابق</div>
+                        <div
+                          style="font-family:var(--mono);font-size:9px;color:var(--g500);padding:4px 9px;border:1px solid var(--g700);border-radius:5px;background:var(--g800)">
+                          ▶ التالي</div>
+                        <div
+                          style="font-family:var(--mono);font-size:9px;color:var(--g500);padding:4px 9px;border:1px solid var(--g700);border-radius:5px;background:var(--g800)">
+                          📝 ملاحظات</div>
+                        <div
+                          style="font-family:var(--mono);font-size:9px;color:var(--g500);padding:4px 9px;border:1px solid var(--g700);border-radius:5px;background:var(--g800)">
+                          💬 أسئلة</div>
+                      </div>
+                    </div>
+                    <div style="flex:1;background:var(--g100);padding:18px;overflow:auto">
+                      <div class="wtabs">
+                        <div class="wtab on">نظرة عامة</div>
+                        <div class="wtab">ملاحظاتي</div>
+                        <div class="wtab">الأسئلة</div>
+                        <div class="wtab">الموارد</div>
+                      </div>
+                      <div style="font-size:14px;font-weight:600;color:var(--g800);margin-bottom:11px">عن هذا الدرس
+                      </div>
+                      <div class="wtl w100"></div>
+                      <div class="wtl w85"></div>
+                      <div class="wtl w70"></div>
+                      <div style="height:10px"></div>
+                      <div class="wtl w100"></div>
+                      <div class="wtl w85"></div>
+                    </div>
+                  </div>
+                  <div class="wcurr-sb">
+                    <div class="wcurr-hdr">
+                      <div class="wcurr-title">منهج الكورس</div>
+                    </div>
+                    <div class="wcurr-item">
+                      <div class="wcurr-num done">✓</div>
+                      <div class="wcurr-ttl">مقدمة للوحدة</div>
+                      <div class="wcurr-dur">5:20</div>
+                    </div>
+                    <div class="wcurr-item">
+                      <div class="wcurr-num done">✓</div>
+                      <div class="wcurr-ttl">مفهوم الوقت</div>
+                      <div class="wcurr-dur">8:15</div>
+                    </div>
+                    <div class="wcurr-item active">
+                      <div class="wcurr-num active">3</div>
+                      <div class="wcurr-ttl active">لماذا نفشل؟</div>
+                      <div class="wcurr-dur">10:00</div>
+                    </div>
+                    <div class="wcurr-item">
+                      <div class="wcurr-num">4</div>
+                      <div class="wcurr-ttl">تمرين عملي</div>
+                      <div class="wcurr-dur">14:30</div>
+                    </div>
+                    <div class="wcurr-item">
+                      <div class="wcurr-num">5</div>
+                      <div class="wcurr-ttl">تقنية Pomodoro</div>
+                      <div class="wcurr-dur">9:45</div>
+                    </div>
+                    <div class="wcurr-item">
+                      <div class="wcurr-num">6</div>
+                      <div class="wcurr-ttl">تطبيق Pomodoro</div>
+                      <div class="wcurr-dur">11:20</div>
+                    </div>
+                    <div class="wcurr-item">
+                      <div class="wcurr-num">7</div>
+                      <div class="wcurr-ttl">مصفوفة Eisenhower</div>
+                      <div class="wcurr-dur">12:00</div>
+                    </div>
+                    <div class="wcurr-item">
+                      <div class="wcurr-num">8</div>
+                      <div class="wcurr-ttl">التطبيق العملي</div>
+                      <div class="wcurr-dur">13:10</div>
+                    </div>
+                    <div class="wcurr-item">
+                      <div class="wcurr-num">9</div>
+                      <div class="wcurr-ttl">نظام GTD</div>
+                      <div class="wcurr-dur">8:00</div>
+                    </div>
+                    <div class="wcurr-item">
+                      <div class="wcurr-num">10</div>
+                      <div class="wcurr-ttl">تحديد الأهداف</div>
+                      <div class="wcurr-dur">10:30</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- M04 -->
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div
+                style="font-family:var(--mono);font-size:10px;color:var(--g500);display:flex;align-items:center;gap:6px">
+                <div style="width:7px;height:7px;border-radius:50%;background:var(--g400)"></div>MOBILE — 340px
+              </div>
+              <div class="phone">
+                <div class="sb" style="background:var(--g900);border-bottom:1px solid rgba(255,255,255,.08)">
+                  <div class="sbt" style="color:var(--g400)">9:41</div>
+                  <div class="sbi">
+                    <div class="sbd sm" style="background:var(--g600)"></div>
+                    <div class="sbd sm" style="background:var(--g600)"></div>
+                    <div class="sbd" style="background:var(--g600)"></div>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;height:100%;background:var(--g900)">
+                  <div
+                    style="width:100%;aspect-ratio:16/9;background:var(--g800);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0">
+                    <div
+                      style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;position:relative;z-index:2">
+                      ▶</div>
+                    <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.15)">
+                      <div style="height:100%;width:38%;background:#fff;border-radius:2px"></div>
+                    </div>
+                  </div>
+                  <div
+                    style="padding:11px 14px;background:var(--g900);border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0">
+                    <div style="font-family:var(--mono);font-size:8px;color:var(--g500);margin-bottom:3px">الوحدة 1 ·
+                      الدرس 3</div>
+                    <div style="font-size:13px;font-weight:600;color:#fff">لماذا نفشل في إدارة الوقت؟</div>
+                  </div>
+                  <div style="flex:1;overflow-y:auto">
+                    <div
+                      style="padding:11px 14px;font-family:var(--mono);font-size:9px;font-weight:600;color:var(--g500);text-transform:uppercase;letter-spacing:.07em">
+                      المنهج</div>
+                    <div
+                      style="padding:11px 14px;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,.05)">
+                      <div
+                        style="width:22px;height:22px;border-radius:50%;background:var(--g600);border:1.5px solid var(--g600);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:7px;color:#fff;flex-shrink:0">
+                        ✓</div>
+                      <div style="font-family:var(--mono);font-size:10px;color:var(--g500)">مقدمة للوحدة</div>
+                    </div>
+                    <div
+                      style="padding:11px 14px;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,.05)">
+                      <div
+                        style="width:22px;height:22px;border-radius:50%;background:var(--g600);border:1.5px solid var(--g600);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:7px;color:#fff;flex-shrink:0">
+                        ✓</div>
+                      <div style="font-family:var(--mono);font-size:10px;color:var(--g500)">مفهوم الوقت</div>
+                    </div>
+                    <div
+                      style="padding:11px 14px;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.06)">
+                      <div
+                        style="width:22px;height:22px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:7px;color:#fff;flex-shrink:0">
+                        3</div>
+                      <div style="font-family:var(--mono);font-size:10px;color:#fff;font-weight:500">لماذا نفشل؟</div>
+                    </div>
+                    <div
+                      style="padding:11px 14px;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,.05)">
+                      <div
+                        style="width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:7px;color:var(--g600);flex-shrink:0">
+                        4</div>
+                      <div style="font-family:var(--mono);font-size:10px;color:var(--g500)">تمرين عملي</div>
+                    </div>
+                    <div
+                      style="padding:11px 14px;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,.05)">
+                      <div
+                        style="width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:7px;color:var(--g600);flex-shrink:0">
+                        5</div>
+                      <div style="font-family:var(--mono);font-size:10px;color:var(--g500)">تقنية Pomodoro</div>
+                    </div>
+                  </div>
+                  <div
+                    style="background:var(--g900);border-top:1px solid rgba(255,255,255,.08);padding:9px 14px;display:flex;justify-content:space-between;flex-shrink:0">
+                    <div
+                      style="font-family:var(--mono);font-size:9px;color:var(--g500);border:1px solid var(--g700);border-radius:7px;padding:5px 9px">
+                      ◀ سابق</div>
+                    <div
+                      style="font-family:var(--mono);font-size:9px;color:var(--g500);border:1px solid var(--g700);border-radius:7px;padding:5px 9px">
+                      📝</div>
+                    <div
+                      style="font-family:var(--mono);font-size:9px;color:#fff;background:var(--g700);border:1px solid var(--g600);border-radius:7px;padding:5px 9px">
+                      ✓ مكتمل</div>
+                    <div
+                      style="font-family:var(--mono);font-size:9px;color:var(--g500);border:1px solid var(--g700);border-radius:7px;padding:5px 9px">
+                      تالي ▶</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- W05 CHECKOUT -->
+        <div class="board-item">
+          <div>
+            <div class="board-item-id">W05</div>
+            <div class="board-item-name">الدفع والشراء</div>
+          </div>
+          <div class="board-screens">
+            <div class="wf">
+              <div class="chrome">
+                <div class="cdots">
+                  <div class="cdot"></div>
+                  <div class="cdot"></div>
+                  <div class="cdot"></div>
+                </div>
+                <div class="curl">🔒 academy.com/checkout</div>
+                <div class="cbp">Desktop — 1100px</div>
+              </div>
+              <div class="wc">
+                <div class="wn">
+                  <div class="wn-logo"></div>
+                  <div class="wn-links"></div>
+                  <div class="wn-acts">
+                    <div class="wn-bell">🔔</div>
+                    <div style="display:flex;align-items:center;gap:7px">
+                      <div class="wn-av"></div>
+                      <div style="font-size:12px;font-weight:500;color:var(--g700)">محمد أحمد</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="wstep-bar">
+                  <div class="wstep">
+                    <div class="wstepnum done">✓</div>
+                    <div class="wsteplbl">مراجعة الطلب</div>
+                    <div class="wstepline done"></div>
+                  </div>
+                  <div class="wstep">
+                    <div class="wstepnum on">2</div>
+                    <div class="wsteplbl on">الدفع</div>
+                    <div class="wstepline"></div>
+                  </div>
+                  <div class="wstep">
+                    <div class="wstepnum">3</div>
+                    <div class="wsteplbl">التأكيد</div>
+                  </div>
+                </div>
+                <div class="wcon">
+                  <div class="wsec">
+                    <div class="wpl">
+                      <div>
+                        <div class="wpc">
+                          <div class="wpc-hdr">طريقة الدفع</div>
+                          <div class="wpc-body">
+                            <div class="wpm on">
+                              <div class="wpr on"></div>
+                              <div class="wpi"></div>
+                              <div>
+                                <div class="wpm-lbl">بطاقة بنكية</div>
+                                <div class="wpm-sub">Visa · Mastercard · Meza</div>
+                              </div>
+                            </div>
+                            <div class="wpm">
+                              <div class="wpr"></div>
+                              <div class="wpi"></div>
+                              <div>
+                                <div class="wpm-lbl">PayPal</div>
+                                <div class="wpm-sub">ادفع بـ PayPal</div>
+                              </div>
+                            </div>
+                            <div class="wpm">
+                              <div class="wpr"></div>
+                              <div class="wpi"></div>
+                              <div>
+                                <div class="wpm-lbl">فودافون كاش</div>
+                                <div class="wpm-sub">فودافون · اتصالات · اورانج</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="wpc">
+                          <div class="wpc-hdr">بيانات البطاقة</div>
+                          <div class="wpc-body">
+                            <div class="wfld">
+                              <div class="wfld-lbl">رقم البطاقة</div>
+                              <div class="wfld-inp"></div>
+                            </div>
+                            <div class="wfg2">
+                              <div class="wfld">
+                                <div class="wfld-lbl">تاريخ الانتهاء</div>
+                                <div class="wfld-inp"></div>
+                              </div>
+                              <div class="wfld">
+                                <div class="wfld-lbl">CVV</div>
+                                <div class="wfld-inp fc"></div>
+                              </div>
+                            </div>
+                            <div class="wfld">
+                              <div class="wfld-lbl">اسم صاحب البطاقة</div>
+                              <div class="wfld-inp"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="wpc">
+                          <div class="wpc-hdr">كود خصم</div>
+                          <div class="wpc-body">
+                            <div style="display:flex;gap:9px">
+                              <div class="wfld-inp" style="flex:1;height:38px"></div>
+                              <div class="wsb-btn" style="border-radius:var(--rsm);padding:0 18px;font-size:10px">تطبيق
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="wos">
+                        <div class="wos-hdr">
+                          <div style="font-size:13px;font-weight:600;color:var(--g800)">ملخص الطلب</div>
+                        </div>
+                        <div class="wos-img"></div>
+                        <div class="wos-body">
+                          <div style="font-size:13px;font-weight:600;color:var(--g800);margin-bottom:3px">إتقان فن إدارة
+                            الوقت</div>
+                          <div style="font-family:var(--mono);font-size:9px;color:var(--g500);margin-bottom:12px">د.
+                            أحمد سامي · 42 درس · 8 ساعات</div>
+                          <div class="wos-row"><span class="wos-lbl">السعر الأصلي</span><span class="wos-val"
+                              style="text-decoration:line-through">599 ج</span></div>
+                          <div class="wos-row"><span class="wos-lbl">الخصم (50%)</span><span class="wos-val">- 300
+                              ج</span></div>
+                          <hr class="wos-div" />
+                          <div class="wos-tr"><span class="wos-tl">الإجمالي</span><span class="wos-tv">299 ج</span>
+                          </div>
+                        </div>
+                        <div class="wos-cta">إتمام الشراء</div>
+                        <div
+                          style="text-align:center;font-family:var(--mono);font-size:9px;color:var(--g400);padding-bottom:14px">
+                          ضمان استرداد 30 يوم · دفع آمن 100%</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- M05 -->
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div
+                style="font-family:var(--mono);font-size:10px;color:var(--g500);display:flex;align-items:center;gap:6px">
+                <div style="width:7px;height:7px;border-radius:50%;background:var(--g400)"></div>MOBILE — 340px
+              </div>
+              <div class="phone">
+                <div class="sb">
+                  <div class="sbt">9:41</div>
+                  <div class="sbi">
+                    <div class="sbd sm"></div>
+                    <div class="sbd sm"></div>
+                    <div class="sbd"></div>
+                  </div>
+                </div>
+                <div class="tnav">
+                  <div class="tnbtn"></div>
+                  <div class="tnav-title">إتمام الشراء</div>
+                  <div class="tnbtn"></div>
+                </div>
+                <div class="cnt" style="padding-bottom:0">
+                  <div
+                    style="margin:14px;background:#fff;border-radius:var(--rmd);border:1.5px solid var(--g200);display:flex;gap:9px;padding:11px">
+                    <div style="width:56px;height:44px;background:var(--g200);border-radius:7px;flex-shrink:0"></div>
+                    <div>
+                      <div style="font-size:11px;font-weight:600;color:var(--g800);line-height:1.3">إتقان فن إدارة الوقت
+                      </div>
+                      <div style="font-family:var(--mono);font-size:9px;color:var(--g500);margin-top:3px">د. أحمد سامي ·
+                        42 درس</div>
+                    </div>
+                  </div>
+                  <div
+                    style="margin:0 14px 9px;font-family:var(--mono);font-size:9px;font-weight:600;color:var(--g600);text-transform:uppercase;letter-spacing:.07em">
+                    طريقة الدفع</div>
+                  <div class="wpm on" style="margin:0 14px 9px">
+                    <div class="wpr on"></div>
+                    <div class="wpi"></div>
+                    <div class="wpm-lbl">بطاقة بنكية</div>
+                  </div>
+                  <div class="wpm" style="margin:0 14px 9px">
+                    <div class="wpr"></div>
+                    <div class="wpi"></div>
+                    <div class="wpm-lbl">فودافون كاش</div>
+                  </div>
+                  <div
+                    style="margin:0 14px 14px;background:#fff;border-radius:var(--rmd);border:1.5px solid var(--g200);padding:12px">
+                    <div class="wfld" style="margin-bottom:11px">
+                      <div class="wfld-lbl">رقم البطاقة</div>
+                      <div class="wfld-inp"></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+                      <div class="wfld">
+                        <div class="wfld-lbl">الانتهاء</div>
+                        <div class="wfld-inp fc"></div>
+                      </div>
+                      <div class="wfld">
+                        <div class="wfld-lbl">CVV</div>
+                        <div class="wfld-inp"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    style="margin:0 14px 14px;background:#fff;border-radius:var(--rmd);border:1.5px solid var(--g200);padding:12px">
+                    <div class="wbw-row"><span class="wbw-lbl">السعر الأصلي</span><span class="wbw-val"
+                        style="text-decoration:line-through">599 ج</span></div>
+                    <div class="wbw-row"><span class="wbw-lbl">الخصم 50%</span><span class="wbw-val">- 300 ج</span>
+                    </div>
+                    <div class="wbw-tr"><span class="wbw-tl">الإجمالي</span><span class="wbw-tv">299 ج</span></div>
+                  </div>
+                </div>
+                <div style="padding:11px 14px;background:#fff;border-top:1.5px solid var(--g200)">
+                  <div class="mbtn">إتمام الشراء · 299 ج</div>
+                  <div style="text-align:center;font-family:var(--mono);font-size:8px;color:var(--g400);margin-top:7px">
+                    ضمان استرداد 30 يوم · دفع آمن</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- W07 LOGIN -->
+        <div class="board-item">
+          <div>
+            <div class="board-item-id">W07</div>
+            <div class="board-item-name">تسجيل الدخول</div>
+          </div>
+          <div class="board-screens">
+            <div class="wf">
+              <div class="chrome">
+                <div class="cdots">
+                  <div class="cdot"></div>
+                  <div class="cdot"></div>
+                  <div class="cdot"></div>
+                </div>
+                <div class="curl">🔒 academy.com/login</div>
+                <div class="cbp">Desktop — 1100px</div>
+              </div>
+              <div class="wc">
+                <div class="wauth">
+                  <div class="wauth-side">
+                    <div style="width:110px;height:28px;background:var(--g600);border-radius:5px;margin-bottom:36px">
+                    </div>
+                    <div style="font-size:20px;font-weight:600;color:#fff;margin-bottom:11px">انضم لمجتمع التعلم العربي
+                    </div>
+                    <div
+                      style="font-family:var(--mono);font-size:12px;color:var(--g500);line-height:1.7;text-align:center;max-width:280px">
+                      أكثر من 12,000 متعلم يطوّرون أنفسهم معنا كل يوم</div>
+                    <div
+                      style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:36px;width:100%;max-width:300px">
+                      <div
+                        style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:12px;text-align:center">
+                        <div style="font-family:var(--mono);font-size:16px;font-weight:700;color:#fff">12,000+</div>
+                        <div style="font-family:var(--mono);font-size:9px;color:var(--g500);margin-top:2px">طالب</div>
+                      </div>
+                      <div
+                        style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:12px;text-align:center">
+                        <div style="font-family:var(--mono);font-size:16px;font-weight:700;color:#fff">85+</div>
+                        <div style="font-family:var(--mono);font-size:9px;color:var(--g500);margin-top:2px">كورس</div>
+                      </div>
+                      <div
+                        style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:12px;text-align:center">
+                        <div style="font-family:var(--mono);font-size:16px;font-weight:700;color:#fff">4.8★</div>
+                        <div style="font-family:var(--mono);font-size:9px;color:var(--g500);margin-top:2px">تقييم</div>
+                      </div>
+                      <div
+                        style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:12px;text-align:center">
+                        <div style="font-family:var(--mono);font-size:16px;font-weight:700;color:#fff">30+</div>
+                        <div style="font-family:var(--mono);font-size:9px;color:var(--g500);margin-top:2px">مدرب</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wauth-form">
+                    <div style="font-size:20px;font-weight:600;color:var(--g800);margin-bottom:5px">تسجيل الدخول</div>
+                    <div style="font-family:var(--mono);font-size:10px;color:var(--g500);margin-bottom:24px">أهلاً
+                      بعودتك! أدخل بياناتك للمتابعة</div>
+                    <div class="wsocbtn">G متابعة بـ Google</div>
+                    <div class="wdivrow">
+                      <div class="wdivln"></div>
+                      <div class="wdivlbl">أو بالبريد الإلكتروني</div>
+                      <div class="wdivln"></div>
+                    </div>
+                    <div class="wfld">
+                      <div class="wfld-lbl">البريد الإلكتروني</div>
+                      <div class="wfld-inp"></div>
+                    </div>
+                    <div class="wfld">
+                      <div class="wfld-lbl">كلمة المرور</div>
+                      <div class="wfld-inp fc"></div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                      <div style="display:flex;align-items:center;gap:7px">
+                        <div style="width:14px;height:14px;border-radius:3px;border:1.5px solid var(--g300)"></div><span
+                          style="font-family:var(--mono);font-size:10px;color:var(--g600)">تذكرني</span>
+                      </div><span
+                        style="font-family:var(--mono);font-size:10px;color:var(--g500);text-decoration:underline">نسيت
+                        كلمة المرور؟</span>
+                    </div>
+                    <div class="wbw-cta" style="margin-top:0">تسجيل الدخول</div>
+                    <div
+                      style="text-align:center;margin-top:18px;font-family:var(--mono);font-size:10px;color:var(--g500)">
+                      ليس لديك حساب؟ <span style="color:var(--g800);font-weight:600;text-decoration:underline">إنشاء
+                        حساب مجاناً</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- M07 -->
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div
+                style="font-family:var(--mono);font-size:10px;color:var(--g500);display:flex;align-items:center;gap:6px">
+                <div style="width:7px;height:7px;border-radius:50%;background:var(--g400)"></div>MOBILE — 340px
+              </div>
+              <div class="phone">
+                <div class="sb">
+                  <div class="sbt">9:41</div>
+                  <div class="sbi">
+                    <div class="sbd sm"></div>
+                    <div class="sbd sm"></div>
+                    <div class="sbd"></div>
+                  </div>
+                </div>
+                <div class="cnt" style="display:flex;flex-direction:column;justify-content:center;padding:0 22px">
+                  <div style="text-align:center;margin-bottom:28px">
+                    <div style="width:76px;height:22px;background:var(--g300);border-radius:5px;margin:0 auto 14px">
+                    </div>
+                    <div style="font-size:18px;font-weight:600;color:var(--g800);margin-bottom:3px">أهلاً بعودتك!</div>
+                    <div style="font-family:var(--mono);font-size:10px;color:var(--g500)">سجّل الدخول للمتابعة</div>
+                  </div>
+                  <div class="wsocbtn">G متابعة بـ Google</div>
+                  <div class="wdivrow">
+                    <div class="wdivln"></div>
+                    <div class="wdivlbl">أو</div>
+                    <div class="wdivln"></div>
+                  </div>
+                  <div class="wfld">
+                    <div class="wfld-lbl">البريد الإلكتروني</div>
+                    <div class="wfld-inp"></div>
+                  </div>
+                  <div class="wfld">
+                    <div class="wfld-lbl">كلمة المرور</div>
+                    <div class="wfld-inp fc"></div>
+                  </div>
+                  <div style="display:flex;justify-content:flex-start;margin-bottom:18px"><span
+                      style="font-family:var(--mono);font-size:10px;color:var(--g500);text-decoration:underline">نسيت
+                      كلمة المرور؟</span></div>
+                  <div class="mbtn">تسجيل الدخول</div>
+                  <div
+                    style="text-align:center;margin-top:18px;font-family:var(--mono);font-size:10px;color:var(--g500)">
+                    ليس لديك حساب؟ <span style="color:var(--g800);font-weight:600">أنشئ حساباً</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
